@@ -178,46 +178,36 @@ void calculateFollowSets()
 // Main function to drive the program.
 int main()
 {
-  // --- Hardcoded Test Case ---
-
-  // Define the order of non-terminals for consistent output.
   nonTerminals = {'E', 'A', 'T', 'B', 'F'};
 
-  // Set the start symbol.
   startSymbol = 'E';
 
-  // Define the grammar productions.
   productions['E'] = {"TA"};
   productions['A'] = {"+TA", "e"};
   productions['T'] = {"FB"};
   productions['B'] = {"*FB", "e"};
   productions['F'] = {"(E)", "i"};
 
-  // --- End of Hardcoded Test Case ---
-
-  // Calculate the FIRST and FOLLOW sets.
   calculateFirstSets();
   calculateFollowSets();
 
-  // Display the results.
   std::cout << "FIRST and FOLLOW sets for the hardcoded grammar:" << std::endl;
   for (char nt : nonTerminals)
   {
-    std::cout << nt << "\t(";
+    std::cout << nt << "\t";
     for (char c : firstSets[nt])
     {
-      // Use ε for display instead of 'e'.
       if (c == 'e')
         std::cout << "e";
       else
         std::cout << c;
     }
-    std::cout << ")\t(";
+    std::cout << "\t";
     for (char c : followSets[nt])
     {
       std::cout << c;
     }
-    std::cout << ")" << std::endl;
+    std::cout << std::endl;
   }
 
   return 0;

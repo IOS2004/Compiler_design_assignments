@@ -102,11 +102,14 @@ int main()
     std::cout << prod.lhs << " -> " << prod.rhs << std::endl;
   }
 
-  std::string input_string;
-  std::cout << "\nEnter the input string: ";
-  std::cin >> input_string;
-
-  shift_reduce_parse(grammar, start_symbol, input_string);
+  while (true)
+  {
+    std::string input_string;
+    std::cout << "\nEnter the input string: ";
+    std::cin >> input_string;
+    shift_reduce_parse(grammar, start_symbol, input_string);
+    std::cout << std::endl;
+  }
 
   return 0;
 }
